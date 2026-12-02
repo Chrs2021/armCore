@@ -1,0 +1,12 @@
+[package]
+name = "arm-core"
+version = "0.1.0"
+edition = "2021"
+description = "ARM CPU core shared by the Palm (XScale, ARMv5TE) and Nokia E72 (ARM1136, ARMv6) emulators; a Rust port of uARM's CPU"
+license = "GPL-3.0-only"
+
+[dependencies]
+
+[profile.release]
+opt-level = 3
+debug = 1
