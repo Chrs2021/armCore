@@ -2,9 +2,9 @@
 
 The ARM CPU shared by two emulators:
 
-* **`~/dev/palmCentroEmu`** (palm-emu): the Palm Treo's XScale, ARMv5TE, full system: MMU,
+* **palm-emu** ([palmCentroEmu](https://github.com/Chrs2021/palmCentroEmu)): the Palm Treo's XScale, ARMv5TE, full system: MMU,
   instruction cache, cp15, exceptions and interrupts (`Cpu::new`).
-* **`~/dev/nokiaE72Emu`** (e72-emu): the Nokia E72's ARM1136JF-S, ARMv6 with VFPv2, in user
+* **e72-emu**: the Nokia E72's ARM1136JF-S, ARMv6 with VFPv2, in user
   mode under a high-level kernel (`Cpu::new_arm1136_user`): a SWI, a fault or an undefined
   instruction stops the step as an `Event` (`Swi(n)`, `Fault`, `Undefined`) instead of taking an
   exception vector, and fetches bypass the instruction cache.

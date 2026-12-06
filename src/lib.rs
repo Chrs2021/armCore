@@ -1,7 +1,7 @@
 //! An ARM CPU core shared by two emulators: the Palm Treo's XScale (ARMv5TE, full system: MMU,
-//! instruction cache, cp15, exceptions; ~/dev/palmCentroEmu) and the Nokia E72's ARM1136
+//! instruction cache, cp15, exceptions; palm-emu) and the Nokia E72's ARM1136
 //! (ARMv6 and VFPv2, user mode under a high-level kernel that takes SWIs, faults and undefined
-//! instructions as events; ~/dev/nokiaE72Emu). A Rust port of Dmitry Grinberg's uARM CPU
+//! instructions as events; e72-emu). A Rust port of Dmitry Grinberg's uARM CPU
 //! (GPL v3), checked against uARM's C original instruction by instruction
 //! (palmCentroEmu/tools/cpu-fuzz.py).
 
