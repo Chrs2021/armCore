@@ -202,6 +202,24 @@ fn thumb_ends_block(h: u32) -> bool {
     }
 }
 
+/// Hosts without the JIT (it is aarch64 code): the same calls, doing nothing, so a front end
+/// needn't ask which host it runs on.
+#[cfg(not(target_arch = "aarch64"))]
+impl Cpu {
+    /// The JIT, where the host has one (aarch64); here nothing (the block cache still runs).
+    pub fn enable_jit(&mut self) {}
+
+    /// (blocks compiled, instructions translated natively, through exec): None without a JIT
+    pub fn jit_stats(&self) -> Option<(u64, u64, u64)> {
+        None
+    }
+
+    /// times the JIT's code buffer was thrown away: None without a JIT
+    pub fn jit_resets(&self) -> Option<u64> {
+        None
+    }
+}
+
 impl Cpu {
     /// Use the block cache (run_block); palm-emu turns it on, and the E72's high-level mode can.
     pub fn enable_blocks(&mut self) {
