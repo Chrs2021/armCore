@@ -543,11 +543,15 @@ mod tests {
             let mut b = Cpu::new_arm1136_user(start);
             b.regs = a.regs;
             b.set_cpsr(a.cpsr());
+            // (the JIT exists on aarch64 hosts only; elsewhere the blocks alone)
+            #[cfg(target_arch = "aarch64")]
             if jit {
                 b.enable_jit();
             } else {
                 b.enable_blocks();
             }
+            #[cfg(not(target_arch = "aarch64"))]
+            b.enable_blocks();
             let mut ram_b = Ram(ram.0.clone());
             let mut done = 0u32;
             'run: while done < 3000 {
